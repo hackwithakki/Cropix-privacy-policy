@@ -202,22 +202,33 @@
           when you choose files, without requesting broad read access to your entire photo library.</li>
         <li><strong>Save to Gallery:</strong> Media write permission is requested only when you save exported images or
           PDFs to your device.</li>
-        <li><strong>Local Preferences &amp; History:</strong> Theme mode, default export quality/format, tool usage
-          rankings, processing history, and temporary cache files are stored locally on your device.</li>
+        <li><strong>Notifications (POST_NOTIFICATIONS):</strong> On Android 13+, notification permission is used to
+          deliver local background-task alerts, app update reminders, and optional broadcast announcements. You can turn
+          notifications off anytime in <strong>Settings &rarr; Local Notifications</strong> or your device settings.</li>
+        <li><strong>Local Preferences &amp; History:</strong> Theme mode, default export quality/format, notification
+          preferences, tool usage rankings, processing history, and temporary cache files are stored locally on your
+          device.</li>
       </ul>
     </section>
 
     <section class="section">
-      <h2>5. Optional Online-Assisted Features</h2>
-      <p>Certain optional features use an internet connection only when you explicitly trigger them:</p>
+      <h2>5. Optional Online-Assisted Features &amp; Push Tokens</h2>
+      <p>Certain optional features use an internet connection:</p>
       <ul>
         <li><strong>Free AI &amp; Studio HD AI Background Removal &amp; PDF Page Renderer:</strong> Load open-source
           client-side libraries over HTTPS so rendering and AI segmentation run 100% locally on your device; your
           photos and PDFs are never uploaded.</li>
         <li><strong>Password Breach Check:</strong> Uses k-anonymity by sending only the first 5 characters of a SHA-1
           hash to <code>api.pwnedpasswords.com</code>; your full password is never transmitted.</li>
-        <li><strong>Check for Updates:</strong> Queries the Google Play Store listing for newer app versions when you
-          tap Check for Updates in Settings.</li>
+        <li><strong>Check for Updates:</strong> Queries the Google Play Store listing for newer app versions.</li>
+        <li><strong>Push Notifications:</strong> When notifications are enabled, Cropix registers an anonymous
+          <strong>Expo Push Notification Token</strong> (along with device platform and app version) with
+          <code>https://thecropix.vercel.app/api/push-token</code> (stored securely in Firebase Firestore via Google
+          Firebase Cloud Messaging) solely to deliver app update and feature announcements. This token is never linked
+          to your name, email, contacts, or any files.</li>
+        <li><strong>Google Play In-App Review &amp; Official Website:</strong> In-App Review uses Google Play Services
+          directly, and tapping Official Website opens <a href="https://thecropix.vercel.app/" target="_blank"
+            rel="noopener">thecropix.vercel.app</a> in your browser.</li>
       </ul>
     </section>
 
@@ -227,6 +238,8 @@
         <strong>Settings &rarr; Storage &amp; Data</strong>. You can also strip camera and GPS metadata using the
         <strong>EXIF Cleaner</strong> tool or the <strong>Strip EXIF Metadata</strong> toggle.
       </p>
+      <p>Toggling off <strong>Local Notifications</strong> in Settings immediately cancels scheduled local reminders and
+        requests deletion of your Expo Push Token from our Firestore database.</p>
       <p>Uninstalling Cropix removes app-managed internal storage; files you exported to your Gallery or Downloads
         remain on your device.</p>
     </section>
@@ -241,8 +254,10 @@
       <h2>8. Changes &amp; Contact</h2>
       <p>We may update this Privacy Policy as Cropix evolves. Updates will be posted on this page and inside the App.
       </p>
-      <p>Contact: <a href="mailto:hackwithakki@gmail.com">hackwithakki@gmail.com</a> &middot; Website: <a
-          href="https://hackwithakki.vercel.app/" target="_blank" rel="noopener">hackwithakki.vercel.app</a></p>
+      <p>Contact: <a href="mailto:hackwithakki@gmail.com">hackwithakki@gmail.com</a> &middot; Official Website: <a
+          href="https://thecropix.vercel.app/" target="_blank" rel="noopener">thecropix.vercel.app</a> &middot;
+        Developer: <a href="https://hackwithakki.vercel.app/" target="_blank"
+          rel="noopener">hackwithakki.vercel.app</a></p>
     </section>
 
     <footer>
