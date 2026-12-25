@@ -221,7 +221,8 @@
           photos and PDFs are never uploaded.</li>
         <li><strong>Password Breach Check:</strong> Uses k-anonymity by sending only the first 5 characters of a SHA-1
           hash to <code>api.pwnedpasswords.com</code>; your full password is never transmitted.</li>
-        <li><strong>Check for Updates:</strong> Queries the Google Play Store listing for newer app versions.</li>
+        <li><strong>Check for Updates &amp; In-App Updates:</strong> Uses Google Play Services and the Google Play Store
+          listing to check for and install newer app versions directly inside Cropix.</li>
         <li><strong>Push Notifications:</strong> When notifications are enabled, Cropix registers an anonymous
           <strong>Expo Push Notification Token</strong> (along with device platform and app version) with
           <code>https://thecropix.vercel.app/api/push-token</code> (stored securely in Firebase Firestore via Google
